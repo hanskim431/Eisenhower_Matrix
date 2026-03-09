@@ -38,8 +38,42 @@ This document defines the default operating rules for collaboration with Codex i
 - Default branch: `main`
 - Work branch format: `codex/issue-<number>-<slug>`
 - Principle: one issue = one branch = one PR
+- Close the work branch when the PR is merged.
 - Merge method: `squash merge`
-- Commit message example: `feat(issue-3): add task create form`
+- Commit message pattern: `<type>(issue-<number>): <summary>`
+- `summary` must be written in Korean.
+- Commit message examples:
+  - `docs(issue-3): 문서 위치 및 네이밍 규칙 정리`
+  - `chore(issue-3): 이슈 단위 작업 규칙 문서 추가`
+- PR body must use the template below.
+- Lines not related to the current work may be removed from the template.
+- For feature-only work, lines from `버그 수정` to `파일 혹은 폴더 삭제` may be removed.
+
+```md
+## 개요
+
+Closes [이슈 번호]
+
+## PR 유형
+
+어떤 변경 사항이 있나요?
+
+- [x] 새로운 기능 추가
+- [x] 버그 수정
+- [x] CSS 등 사용자 UI 디자인 변경
+- [x] 코드에 영향을 주지 않는 변경사항(오타 수정, 탭 사이즈 변경, 변수명 변경)
+- [x] 코드 리팩토링
+- [x] 주석 추가 및 수정
+- [x] 문서 수정
+- [x] 테스트 추가, 테스트 리팩토링
+- [x] 빌드 부분 혹은 패키지 매니저 수정
+- [x] 파일 혹은 폴더명 수정
+- [x] 파일 혹은 폴더 삭제
+
+## 작업 내용
+
+<!-- 작업 사항에 대한 설명을 적어주세요 -->
+```
 
 ## 7) Communication Rules (Codex <-> User)
 - Before starting work, Codex briefly confirms the scope of the current turn.
@@ -53,3 +87,37 @@ This document defines the default operating rules for collaboration with Codex i
 - Eisenhower Matrix classification (importance / urgency)
 - Priority visualization based on classification
 - `localStorage` persistence and restore
+
+## 9) Structure Evolution Rules
+- Start from the simplest structure that can implement the approved MVP scope.
+- Do not pre-split files/folders for unimplemented or speculative features.
+- Split structure only when complexity is observed during implementation (readability drop, repeated logic, or frequent merge conflicts).
+- Keep one clear app entry point and evolve internals incrementally.
+- When splitting, preserve behavior first and document the new ownership/responsibility of each module.
+- Keep concrete directory/file layouts in `docs/design/project-structure.md`; keep `AGENTS.md` focused on stable high-level rules.
+
+## 10) Documentation Execution Rules
+- If work is completed for a documented category in `docs/`, create or update the matching document in the same turn.
+- Mapping rule:
+  - Design work -> `docs/design/`
+  - Implementation work -> `docs/implementation/`
+  - Review work -> `docs/review/`
+  - Deployment work -> `docs/deploy/`
+  - Architecture decision work -> `docs/decisions/` (ADR)
+  - Incident/fix guide work -> `docs/troubleshooting/`
+- Do not defer documentation to a later issue when the related work was already performed.
+
+## 11) Glossary Rules
+- Glossary location: `docs/glossary.md`
+- When a new thread starts and `AGENTS.md` is loaded, read `docs/glossary.md` in the same pass.
+- If a custom term is added or changed, update `docs/glossary.md` in the same turn.
+
+## 12) Issue Start/Done Checklist
+- Before starting an issue:
+  - Confirm Goal/Scope/DoD for that issue.
+  - Confirm the current branch is the issue branch.
+  - Confirm work does not cross approved phase boundaries.
+- After finishing an issue:
+  - Confirm all changes are within issue scope.
+  - Confirm related documentation is updated in the same turn (if applicable).
+  - Confirm user approval before moving to the next issue.
