@@ -46,6 +46,7 @@ This document defines the default operating rules for collaboration with Codex i
 - For substantial work, Codex shares a short execution plan first.
 - If there is no blocker, proceed with reasonable assumptions, but never cross phase boundaries without user approval.
 - If the user requests documentation only, do not edit code files.
+- Before posting any commit or GitHub issue comment, Codex must show the exact message/text first and get user approval.
 
 ## 8) Current Core Features (MVP)
 - Task create / edit / complete
