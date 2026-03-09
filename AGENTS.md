@@ -83,10 +83,8 @@ Closes [이슈 번호]
 - Before posting any commit or GitHub issue comment, Codex must show the exact message/text first and get user approval.
 
 ## 8) Current Core Features (MVP)
-- Task create / edit / complete
-- Eisenhower Matrix classification (importance / urgency)
-- Priority visualization based on classification
-- `localStorage` persistence and restore
+- Source of truth: `docs/mvp-scope.md`
+- If README/AGENTS feature summaries conflict with `docs/mvp-scope.md`, treat `docs/mvp-scope.md` as canonical and update summaries.
 
 ## 9) Structure Evolution Rules
 - Start from the simplest structure that can implement the approved MVP scope.
@@ -112,7 +110,22 @@ Closes [이슈 번호]
 - When a new thread starts and `AGENTS.md` is loaded, read `docs/glossary.md` in the same pass.
 - If a custom term is added or changed, update `docs/glossary.md` in the same turn.
 
-## 12) Issue Start/Done Checklist
+## 12) Thread Boot Checklist
+- Do not infer current project status from README "current stage" text.
+- Infer current status from issue/design records under `docs/`.
+- Startup read order:
+  1. `README.md` (project overview only, not status source)
+  2. `AGENTS.md`
+  3. `docs/glossary.md`
+  4. `docs/mvp-scope.md`
+  5. latest files in `docs/goal-scope-dod/` (by issue number)
+  6. related docs in `docs/design/`
+  7. related docs in `docs/decisions/` (ADR)
+- Next-task decision rule:
+  - Prioritize the latest approved issue scope.
+  - Do not move to next issue/phase without explicit user approval.
+
+## 13) Issue Start/Done Checklist
 - Before starting an issue:
   - Confirm Goal/Scope/DoD for that issue.
   - Confirm the current branch is the issue branch.
