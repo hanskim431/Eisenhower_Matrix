@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eisenhower Matrix Dashboard</title>
+    <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+<div class="app-shell">
+    <header class="app-header">
+        <h1>Eisenhower Matrix Dashboard</h1>
+    </header>
+
+    <main class="layout-grid" aria-label="아이젠하워 매트릭스 레이아웃">
+        <section class="panel matrix-panel" aria-labelledby="matrix-title">
+            <h2 id="matrix-title">아이젠하워 매트릭스 섹션</h2>
+            <div class="quadrants" aria-label="아이젠하워 4분면">
+                <article class="quadrant">
+                    <h3>1사분면</h3>
+                    <p>긴급 + 중요</p>
+                    <ul class="quadrant-list">
+                        <li>예시 작업 A
+                            <button>삭제</button>
+                            <button>완료</button>
+                        </li>
+                    </ul>
+                </article>
+                <article class="quadrant">
+                    <h3>2사분면</h3>
+                    <p>비긴급 + 중요</p>
+                    <ul class="quadrant-list">
+                    </ul>
+                </article>
+                <article class="quadrant">
+                    <h3>3사분면</h3>
+                    <p>긴급 + 비중요</p>
+                    <ul class="quadrant-list">
+                        <li>예시 작업 B
+                            <button>삭제</button>
+                            <button>완료</button>
+                        </li>
+                    </ul>
+                </article>
+                <article class="quadrant">
+                    <h3>4사분면</h3>
+                    <p>비긴급 + 비중요</p>
+                    <ul class="quadrant-list">
+                        <li>예시 작업 C
+                            <button>삭제</button>
+                            <button>완료</button>
+                        </li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <aside class="right-column">
+            <section class="panel list-priority-panel" aria-labelledby="list-priority-title">
+                <h2 id="list-priority-title">할 일 목록 섹션</h2>
+                <div class="list-priority-grid">
+                    <section class="sub-panel" aria-label="할 일 목록 미리보기">
+                        <h3>할 일 목록</h3>
+                        <ul>
+                            <li>예시 작업 A
+                                <button>삭제</button>
+                                <button>완료</button>
+                            </li>
+                            <li>예시 작업 B
+                                <button>삭제</button>
+                                <button>완료</button>
+                            </li>
+                            <li>예시 작업 C
+                                <button>삭제</button>
+                                <button>완료</button>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+            </section>
+
+            <section class="panel input-panel" aria-labelledby="input-title">
+                <h2 id="input-title">할 일 입력 섹션</h2>
+                <form class="input-skeleton" aria-label="정적 입력 폼">
+                    <div class="check-row" aria-label="중요도 및 긴급도 선택">
+                        <label class="check-option">
+                            <span>중요도</span>
+                            <input type="checkbox">
+                        </label>
+                        <label class="check-option">
+                            <span>긴급도</span>
+                            <input type="checkbox">
+                        </label>
+                    </div>
+                    <label>
+                        제목
+                        <input type="text" placeholder="할 일을 입력하세요">
+                    </label>
+                    <button type="button">추가</button>
+                </form>
+            </section>
+        </aside>
+    </main>
+</div>
+</body>
+</html>

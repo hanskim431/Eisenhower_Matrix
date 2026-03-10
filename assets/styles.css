@@ -1,0 +1,264 @@
+:root {
+  --bg: #f3f3f3;
+  --panel-bg: #ededed;
+  --line: #1f1f1f;
+  --text: #111111;
+  --radius-lg: 28px;
+  --radius-md: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Pretendard", "Noto Sans KR", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.app-shell {
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 100vh;
+  padding: 16px;
+}
+
+.app-header h1 {
+  margin: 0 0 10px;
+  font-size: clamp(18px, 1.7vw, 26px);
+  font-weight: 700;
+}
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: 2fr 0.9fr;
+  gap: 14px;
+  height: calc(100vh - 70px);
+}
+
+.panel {
+  border: 4px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--panel-bg);
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: 700;
+  text-align: center;
+}
+
+.matrix-panel {
+  padding: 18px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+}
+
+.quadrants {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-height: 0;
+}
+
+.quadrant {
+  min-height: 0;
+  height: 100%;
+  border: 2px dashed #696969;
+  border-radius: 14px;
+  display: grid;
+  align-content: start;
+  text-align: center;
+  gap: 8px;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.quadrant h3,
+.quadrant p {
+  margin: 0;
+}
+
+.quadrant h3 {
+  font-size: clamp(14px, 1.4vw, 18px);
+}
+
+.quadrant p {
+  font-size: clamp(12px, 1.2vw, 14px);
+  color: #444;
+}
+
+.right-column {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 12px;
+  min-height: 0;
+}
+
+.list-priority-panel {
+  padding: 14px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
+}
+
+.input-panel {
+  padding: 12px;
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: 8px;
+}
+
+.list-priority-grid {
+  display: grid;
+  gap: 8px;
+  min-height: 0;
+  height: 100%;
+}
+
+.sub-panel {
+  border: 2px dashed #8a8a8a;
+  border-radius: 12px;
+  padding: 10px;
+  background: #f6f6f6;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 0;
+}
+
+.sub-panel h3 {
+  margin: 0 0 8px;
+  font-size: clamp(14px, 1.3vw, 17px);
+}
+
+.sub-panel ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.sub-panel li {
+  font-size: clamp(12px, 1.1vw, 14px);
+  font-weight: 600;
+}
+
+.badges {
+  list-style: none;
+  padding: 0;
+}
+
+.badges li {
+  border: 1px solid #7a7a7a;
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: #fbfbfb;
+}
+
+.input-skeleton {
+  display: grid;
+  gap: 8px;
+}
+
+.check-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.check-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 700;
+}
+
+.check-option input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.input-skeleton label {
+  display: grid;
+  gap: 4px;
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 700;
+}
+
+.input-skeleton input,
+.input-skeleton button {
+  width: 100%;
+  border: 2px solid #8a8a8a;
+  border-radius: 10px;
+  background: #f9f9f9;
+  color: #4d4d4d;
+  font-size: 13px;
+}
+
+.input-skeleton input {
+  padding: 8px 10px;
+}
+
+.input-skeleton button {
+  padding: 10px;
+  font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+  body {
+    overflow: auto;
+  }
+
+  .app-shell {
+    height: auto;
+  }
+
+  .layout-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .right-column {
+    grid-template-rows: auto auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 16px;
+  }
+
+  .panel h2 {
+    font-size: 28px;
+  }
+
+  .sub-panel h3 {
+    font-size: 17px;
+  }
+
+  .quadrants {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+  }
+
+  .check-row {
+    grid-template-columns: 1fr;
+  }
+}
