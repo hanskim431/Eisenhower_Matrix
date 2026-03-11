@@ -1,27 +1,8 @@
 import { getQuadrant } from "./matrix.js";
 
-export function createInitialState() {
+export function createInitialState(tasks = []) {
   return {
-    tasks: [
-      createTask({
-        id: "task-1",
-        title: "이슈 #6 구현 범위 검토",
-        importance: 1,
-        urgency: 1,
-      }),
-      createTask({
-        id: "task-2",
-        title: "수정 진입 UX 결정 문서 확인",
-        importance: 1,
-        urgency: 0,
-      }),
-      createTask({
-        id: "task-3",
-        title: "다음 이슈 후보 메모 정리",
-        importance: 0,
-        urgency: 0,
-      }),
-    ],
+    tasks,
     editingTaskId: null,
   };
 }

@@ -6,6 +6,7 @@ import {
   toggleTaskComplete,
   updateTask,
 } from "./state.js";
+import { loadTasks, saveTasks } from "./storage.js";
 import {
   bindCancelEdit,
   bindTaskAction,
@@ -20,7 +21,7 @@ import {
   setFormValues,
 } from "./ui.js";
 
-const state = createInitialState();
+const state = createInitialState(loadTasks());
 
 bindTaskFormSubmit(handleTaskSubmit);
 bindCancelEdit(resetFormMode);
@@ -44,12 +45,14 @@ function handleTaskSubmit(event) {
 
   if (state.editingTaskId) {
     updateTask(state, state.editingTaskId, formValues);
+    saveTasks(state.tasks);
     resetFormMode();
     renderApp(state);
     return;
   }
 
   state.tasks.push(createTask(formValues));
+  saveTasks(state.tasks);
   resetForm();
   renderApp(state);
 }
@@ -75,12 +78,14 @@ function handleTaskAction(event) {
 
   if (action === "toggle-complete") {
     toggleTaskComplete(state, task.id);
+    saveTasks(state.tasks);
     renderApp(state);
     return;
   }
 
   if (action === "delete" && confirmDelete(task)) {
     deleteTask(state, task.id);
+    saveTasks(state.tasks);
     renderApp(state);
   }
 }
