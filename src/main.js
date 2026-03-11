@@ -51,7 +51,7 @@ function handleTaskSubmit(event) {
     return;
   }
 
-  state.tasks.push(createTask(formValues));
+  state.tasks.push(createTask(formValues, state.tasks));
   saveTasks(state.tasks);
   resetForm();
   renderApp(state);

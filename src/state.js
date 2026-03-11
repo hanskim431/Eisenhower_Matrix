@@ -2,7 +2,7 @@ import { getQuadrant } from "./matrix.js";
 
 export function createInitialState(tasks = []) {
   return {
-    tasks,
+    tasks: normalizeTaskIds(tasks),
     editingTaskId: null,
   };
 }
@@ -11,11 +11,12 @@ export function findTaskById(tasks, taskId) {
   return tasks.find((task) => task.id === taskId) ?? null;
 }
 
-export function createTask({ id = createTaskId(), title, importance, urgency }) {
+export function createTask({ id, title, importance, urgency }, existingTasks = []) {
   const now = new Date().toISOString();
+  const nextId = id ?? createTaskId(existingTasks);
 
   return {
-    id,
+    id: nextId,
     title,
     importance,
     urgency,
@@ -61,6 +62,45 @@ export function deleteTask(state, taskId) {
   }
 }
 
-function createTaskId() {
-  return `task-${Date.now()}-${Math.random().toString(16).slice(2, 6)}`;
+function normalizeTaskIds(tasks) {
+  const usedIds = new Set();
+
+  return tasks.map((task) => {
+    const nextId = isValidTaskId(task.id) && !usedIds.has(task.id) ? task.id : createTaskIdFromSet(usedIds);
+
+    usedIds.add(nextId);
+
+    return {
+      ...task,
+      id: nextId,
+    };
+  });
+}
+
+function createTaskId(existingTasks) {
+  const usedIds = new Set(existingTasks.map((task) => task.id));
+  return createTaskIdFromSet(usedIds);
+}
+
+function createTaskIdFromSet(usedIds) {
+  const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+
+  while (true) {
+    let suffix = "";
+
+    for (let index = 0; index < 4; index += 1) {
+      const randomIndex = Math.floor(Math.random() * characters.length);
+      suffix += characters[randomIndex];
+    }
+
+    const candidate = `ID-${suffix}`;
+
+    if (!usedIds.has(candidate)) {
+      return candidate;
+    }
+  }
+}
+
+function isValidTaskId(taskId) {
+  return typeof taskId === "string" && /^ID-[A-Z0-9]{4}$/.test(taskId);
 }
