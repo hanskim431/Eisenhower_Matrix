@@ -16,29 +16,29 @@
         <section class="panel matrix-panel" aria-labelledby="matrix-title">
             <h2 id="matrix-title">아이젠하워 매트릭스 섹션</h2>
             <div class="quadrants" aria-label="아이젠하워 4분면">
-                <article class="quadrant" data-quadrant="DO_NOW">
-                    <h3>1사분면</h3>
+                <article class="quadrant" aria-labelledby="quadrant-do-now-title">
+                    <h3 id="quadrant-do-now-title">1사분면</h3>
                     <p>긴급 + 중요</p>
-                    <p class="quadrant-empty" hidden>항목이 없습니다.</p>
-                    <ul class="quadrant-list"></ul>
+                    <ul id="quadrant-do-now" class="quadrant-list" data-quadrant="DO_NOW"></ul>
+                    <p class="empty-state" data-empty-for="DO_NOW">아직 작업이 없습니다.</p>
                 </article>
-                <article class="quadrant" data-quadrant="SCHEDULE">
-                    <h3>2사분면</h3>
+                <article class="quadrant" aria-labelledby="quadrant-schedule-title">
+                    <h3 id="quadrant-schedule-title">2사분면</h3>
                     <p>비긴급 + 중요</p>
-                    <p class="quadrant-empty" hidden>항목이 없습니다.</p>
-                    <ul class="quadrant-list"></ul>
+                    <ul id="quadrant-schedule" class="quadrant-list" data-quadrant="SCHEDULE"></ul>
+                    <p class="empty-state" data-empty-for="SCHEDULE">아직 작업이 없습니다.</p>
                 </article>
-                <article class="quadrant" data-quadrant="DELEGATE">
-                    <h3>3사분면</h3>
+                <article class="quadrant" aria-labelledby="quadrant-delegate-title">
+                    <h3 id="quadrant-delegate-title">3사분면</h3>
                     <p>긴급 + 비중요</p>
-                    <p class="quadrant-empty" hidden>항목이 없습니다.</p>
-                    <ul class="quadrant-list"></ul>
+                    <ul id="quadrant-delegate" class="quadrant-list" data-quadrant="DELEGATE"></ul>
+                    <p class="empty-state" data-empty-for="DELEGATE">아직 작업이 없습니다.</p>
                 </article>
-                <article class="quadrant" data-quadrant="ELIMINATE">
-                    <h3>4사분면</h3>
+                <article class="quadrant" aria-labelledby="quadrant-eliminate-title">
+                    <h3 id="quadrant-eliminate-title">4사분면</h3>
                     <p>비긴급 + 비중요</p>
-                    <p class="quadrant-empty" hidden>항목이 없습니다.</p>
-                    <ul class="quadrant-list"></ul>
+                    <ul id="quadrant-eliminate" class="quadrant-list" data-quadrant="ELIMINATE"></ul>
+                    <p class="empty-state" data-empty-for="ELIMINATE">아직 작업이 없습니다.</p>
                 </article>
             </div>
         </section>
@@ -47,17 +47,20 @@
             <section class="panel list-priority-panel" aria-labelledby="list-priority-title">
                 <h2 id="list-priority-title">할 일 목록 섹션</h2>
                 <div class="list-priority-grid">
-                    <section class="sub-panel" aria-label="할 일 목록 미리보기">
+                    <section class="sub-panel" aria-label="할 일 목록">
                         <h3>할 일 목록</h3>
-                        <p id="task-list-empty" class="task-list-empty" hidden>등록된 할 일이 없습니다.</p>
                         <ul id="task-list" class="task-list"></ul>
+                        <p id="task-list-empty" class="empty-state">등록된 작업이 없습니다.</p>
                     </section>
                 </div>
             </section>
 
             <section class="panel input-panel" aria-labelledby="input-title">
-                <h2 id="input-title">할 일 입력 섹션</h2>
-                <form id="task-form" class="input-skeleton" aria-label="할 일 입력 폼">
+                <div class="panel-heading">
+                    <h2 id="input-title">할 일 입력 섹션</h2>
+                    <p id="form-mode-indicator" class="form-mode-indicator">생성 모드</p>
+                </div>
+                <form id="task-form" class="input-skeleton" aria-label="할 일 입력 및 수정 폼">
                     <div class="check-row" aria-label="중요도 및 긴급도 선택">
                         <label class="check-option">
                             <span>중요도</span>
@@ -70,15 +73,19 @@
                     </div>
                     <label>
                         제목
-                        <input id="task-title" type="text" placeholder="할 일을 입력하세요">
+                        <input id="task-title" type="text" placeholder="할 일을 입력하세요" maxlength="60">
                     </label>
-                    <p id="task-form-error" class="task-form-error" hidden>제목을 입력해 주세요.</p>
-                    <button type="submit">추가</button>
+                    <p id="task-form-error" class="form-error" role="alert" aria-live="polite"></p>
+                    <div class="form-actions">
+                        <button id="task-submit-button" type="submit">추가</button>
+                        <button id="task-cancel-button" type="button" class="secondary-button" hidden>수정 취소</button>
+                    </div>
                 </form>
             </section>
         </aside>
     </main>
 </div>
+
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>
