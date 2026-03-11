@@ -104,6 +104,7 @@ Closes [이슈 번호]
   - Architecture decision work -> `docs/decisions/` (ADR)
   - Incident/fix guide work -> `docs/troubleshooting/`
 - Do not defer documentation to a later issue when the related work was already performed.
+- For security troubleshooting docs, always specify the reference commit(s) and avoid line-number-dependent evidence. Prefer "commit + file path + code snippet" as the source of truth.
 
 ## 11) Glossary Rules
 - Glossary location: `docs/glossary.md`
@@ -134,3 +135,11 @@ Closes [이슈 번호]
   - Confirm all changes are within issue scope.
   - Confirm related documentation is updated in the same turn (if applicable).
   - Confirm user approval before moving to the next issue.
+
+## 14) Security Rendering Rules
+- Never inject user-provided strings into `innerHTML`.
+- Default rendering approach for user content:
+  - Build DOM nodes with `createElement`.
+  - Insert user strings with `textContent`.
+  - Update containers with `replaceChildren`.
+- If `innerHTML` is unavoidable, use an approved sanitizer/escaping path and document why the exception is necessary in the same PR.
