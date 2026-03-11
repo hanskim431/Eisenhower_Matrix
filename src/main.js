@@ -26,6 +26,39 @@ const state = {
   tasks: [...initialTasks],
 };
 
+function createActionButtons() {
+  const buttonWrap = document.createElement("div");
+  buttonWrap.className = "task-btn task-btn--compact";
+
+  const deleteButton = document.createElement("button");
+  deleteButton.type = "button";
+  deleteButton.textContent = "삭제";
+
+  const completeButton = document.createElement("button");
+  completeButton.type = "button";
+  completeButton.textContent = "완료";
+
+  buttonWrap.append(deleteButton, completeButton);
+  return buttonWrap;
+}
+
+function createTaskListItem(task) {
+  const item = document.createElement("li");
+  item.className = "task-list-item";
+  item.dataset.taskId = String(task.id);
+
+  const row = document.createElement("div");
+  row.className = "task-list-row";
+
+  const title = document.createElement("span");
+  title.className = "task-title";
+  title.textContent = `${task.id}. ${task.title}`;
+
+  row.append(title, createActionButtons());
+  item.append(row);
+  return item;
+}
+
 function renderTaskList(tasks) {
   const listEl = document.querySelector("#task-list");
   const emptyEl = document.querySelector("#task-list-empty");
@@ -35,27 +68,30 @@ function renderTaskList(tasks) {
   }
 
   if (!Array.isArray(tasks) || tasks.length === 0) {
-    listEl.innerHTML = "";
+    listEl.replaceChildren();
     emptyEl.hidden = false;
     return;
   }
 
   emptyEl.hidden = true;
-  listEl.innerHTML = tasks
-    .map(
-      (task) => `
-        <li class="task-list-item" data-task-id="${task.id}">
-          <div class="task-list-row">
-            <span class="task-title">${task.id}. ${task.title}</span>
-            <div class="task-btn task-btn--compact">
-              <button type="button">삭제</button>
-              <button type="button">완료</button>
-            </div>
-          </div>
-        </li>
-      `
-    )
-    .join("");
+  listEl.replaceChildren(...tasks.map(createTaskListItem));
+}
+
+function createQuadrantTaskItem(task) {
+  const item = document.createElement("li");
+  item.className = "quadrant-task-item";
+  item.dataset.taskId = String(task.id);
+
+  const row = document.createElement("div");
+  row.className = "quadrant-task-row";
+
+  const title = document.createElement("span");
+  title.className = "quadrant-task-title";
+  title.textContent = `${task.id}. ${task.title}`;
+
+  row.append(title, createActionButtons());
+  item.append(row);
+  return item;
 }
 
 function renderMatrix(tasks) {
@@ -73,27 +109,13 @@ function renderMatrix(tasks) {
     const filtered = tasks.filter((task) => task.quadrant === quadrantKey);
 
     if (filtered.length === 0) {
-      listEl.innerHTML = "";
+      listEl.replaceChildren();
       emptyEl.hidden = false;
       return;
     }
 
     emptyEl.hidden = true;
-    listEl.innerHTML = filtered
-      .map(
-        (task) => `
-          <li class="quadrant-task-item" data-task-id="${task.id}">
-            <div class="quadrant-task-row">
-              <span class="quadrant-task-title">${task.id}. ${task.title}</span>
-              <div class="task-btn task-btn--compact">
-                <button type="button">삭제</button>
-                <button type="button">완료</button>
-              </div>
-            </div>
-          </li>
-        `
-      )
-      .join("");
+    listEl.replaceChildren(...filtered.map(createQuadrantTaskItem));
   });
 }
 
