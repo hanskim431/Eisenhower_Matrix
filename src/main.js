@@ -1,185 +1,109 @@
-const initialTasks = [
-  {
-    id: 1,
-    title: "오늘 회의 안건 정리",
-    importance: 1,
-    urgency: 1,
-    quadrant: "DO_NOW",
-  },
-  {
-    id: 2,
-    title: "주간 회고 작성",
-    importance: 1,
-    urgency: 0,
-    quadrant: "SCHEDULE",
-  },
-  {
-    id: 3,
-    title: "참고 자료 링크 정리",
-    importance: 0,
-    urgency: 1,
-    quadrant: "DELEGATE",
-  },
-];
+import {
+  createInitialState,
+  createTask,
+  deleteTask,
+  findTaskById,
+  toggleTaskComplete,
+  updateTask,
+} from "./state.js";
+import {
+  bindCancelEdit,
+  bindTaskAction,
+  bindTaskFormSubmit,
+  confirmDelete,
+  focusTitleInput,
+  getFormValues,
+  renderApp,
+  renderFormMode,
+  resetForm,
+  setFormError,
+  setFormValues,
+} from "./ui.js";
 
-const state = {
-  tasks: [...initialTasks],
-};
+const state = createInitialState();
 
-function createActionButtons() {
-  const buttonWrap = document.createElement("div");
-  buttonWrap.className = "task-btn task-btn--compact";
+bindTaskFormSubmit(handleTaskSubmit);
+bindCancelEdit(resetFormMode);
+bindTaskAction(handleTaskAction);
 
-  const deleteButton = document.createElement("button");
-  deleteButton.type = "button";
-  deleteButton.textContent = "삭제";
+renderApp(state);
 
-  const completeButton = document.createElement("button");
-  completeButton.type = "button";
-  completeButton.textContent = "완료";
+function handleTaskSubmit(event) {
+  event.preventDefault();
 
-  buttonWrap.append(deleteButton, completeButton);
-  return buttonWrap;
-}
+  const formValues = getFormValues();
+  const validationError = validateFormValues(formValues);
 
-function createTaskListItem(task) {
-  const item = document.createElement("li");
-  item.className = "task-list-item";
-  item.dataset.taskId = String(task.id);
-
-  const row = document.createElement("div");
-  row.className = "task-list-row";
-
-  const title = document.createElement("span");
-  title.className = "task-title";
-  title.textContent = `${task.id}. ${task.title}`;
-
-  row.append(title, createActionButtons());
-  item.append(row);
-  return item;
-}
-
-function renderTaskList(tasks) {
-  const listEl = document.querySelector("#task-list");
-  const emptyEl = document.querySelector("#task-list-empty");
-
-  if (!listEl || !emptyEl) {
+  if (validationError) {
+    setFormError(validationError);
+    focusTitleInput();
     return;
   }
 
-  if (!Array.isArray(tasks) || tasks.length === 0) {
-    listEl.replaceChildren();
-    emptyEl.hidden = false;
+  setFormError("");
+
+  if (state.editingTaskId) {
+    updateTask(state, state.editingTaskId, formValues);
+    resetFormMode();
+    renderApp(state);
     return;
   }
 
-  emptyEl.hidden = true;
-  listEl.replaceChildren(...tasks.map(createTaskListItem));
+  state.tasks.push(createTask(formValues));
+  resetForm();
+  renderApp(state);
 }
 
-function createQuadrantTaskItem(task) {
-  const item = document.createElement("li");
-  item.className = "quadrant-task-item";
-  item.dataset.taskId = String(task.id);
+function handleTaskAction(event) {
+  const button = event.target.closest("button[data-action]");
 
-  const row = document.createElement("div");
-  row.className = "quadrant-task-row";
-
-  const title = document.createElement("span");
-  title.className = "quadrant-task-title";
-  title.textContent = `${task.id}. ${task.title}`;
-
-  row.append(title, createActionButtons());
-  item.append(row);
-  return item;
-}
-
-function renderMatrix(tasks) {
-  const quadrantEls = document.querySelectorAll("[data-quadrant]");
-
-  quadrantEls.forEach((quadrantEl) => {
-    const quadrantKey = quadrantEl.dataset.quadrant;
-    const listEl = quadrantEl.querySelector(".quadrant-list");
-    const emptyEl = quadrantEl.querySelector(".quadrant-empty");
-
-    if (!quadrantKey || !listEl || !emptyEl) {
-      return;
-    }
-
-    const filtered = tasks.filter((task) => task.quadrant === quadrantKey);
-
-    if (filtered.length === 0) {
-      listEl.replaceChildren();
-      emptyEl.hidden = false;
-      return;
-    }
-
-    emptyEl.hidden = true;
-    listEl.replaceChildren(...filtered.map(createQuadrantTaskItem));
-  });
-}
-
-function getNextTaskId(tasks) {
-  if (!Array.isArray(tasks) || tasks.length === 0) {
-    return 1;
-  }
-
-  return Math.max(...tasks.map((task) => task.id)) + 1;
-}
-
-function createTask({ title, importance, urgency }) {
-  const trimmedTitle = title.trim();
-  const nextId = getNextTaskId(state.tasks);
-
-  return {
-    id: nextId,
-    title: trimmedTitle,
-    importance,
-    urgency,
-    // 분류 계산 로직(#7) 전까지는 임시 기본 분면으로 유지
-    quadrant: "DO_NOW",
-  };
-}
-
-function renderAll() {
-  renderTaskList(state.tasks);
-  renderMatrix(state.tasks);
-}
-
-function bindTaskForm() {
-  const formEl = document.querySelector("#task-form");
-  const titleEl = document.querySelector("#task-title");
-  const importanceEl = document.querySelector("#task-importance");
-  const urgencyEl = document.querySelector("#task-urgency");
-  const errorEl = document.querySelector("#task-form-error");
-
-  if (!formEl || !titleEl || !importanceEl || !urgencyEl || !errorEl) {
+  if (!button) {
     return;
   }
 
-  formEl.addEventListener("submit", (event) => {
-    event.preventDefault();
+  const { action, taskId } = button.dataset;
+  const task = findTaskById(state.tasks, taskId);
 
-    const title = titleEl.value.trim();
-    if (!title) {
-      errorEl.hidden = false;
-      titleEl.focus();
-      return;
-    }
+  if (!task) {
+    return;
+  }
 
-    errorEl.hidden = true;
-    const newTask = createTask({
-      title,
-      importance: importanceEl.checked ? 1 : 0,
-      urgency: urgencyEl.checked ? 1 : 0,
-    });
+  if (action === "edit") {
+    enterEditMode(task);
+    return;
+  }
 
-    state.tasks.push(newTask);
-    renderAll();
-    formEl.reset();
-    titleEl.focus();
-  });
+  if (action === "toggle-complete") {
+    toggleTaskComplete(state, task.id);
+    renderApp(state);
+    return;
+  }
+
+  if (action === "delete" && confirmDelete(task)) {
+    deleteTask(state, task.id);
+    renderApp(state);
+  }
 }
 
-bindTaskForm();
-renderAll();
+function enterEditMode(task) {
+  state.editingTaskId = task.id;
+  setFormValues(task);
+  setFormError("");
+  renderFormMode(true);
+  focusTitleInput();
+}
+
+function resetFormMode() {
+  state.editingTaskId = null;
+  resetForm();
+  setFormError("");
+  renderFormMode(false);
+}
+
+function validateFormValues(formValues) {
+  if (formValues.title.length < 1) {
+    return "제목은 한 글자 이상 입력해야 합니다.";
+  }
+
+  return "";
+}
