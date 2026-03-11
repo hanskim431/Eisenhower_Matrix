@@ -7,7 +7,7 @@
 - 각 단계는 작은 이슈 단위로 진행합니다.
 
 ## 현재 단계
-- `#1 docs: MVP 범위 및 수용 기준 정의`
+- 현재 진행 상태는 `docs/goal-scope-dod/`, `docs/implementation/`, `docs/review/`, `docs/deploy/` 문서를 기준으로 확인합니다.
 
 ## 핵심 기능 (MVP)
 - 할 일 등록 / 수정 / 완료 / 삭제
