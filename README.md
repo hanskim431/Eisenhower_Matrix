@@ -15,5 +15,9 @@
 - 분류 결과 기반 우선순위 시각화
 - `localStorage` 기반 저장/복원
 
+## 배포
+- 배포 URL: `https://hanskim431.github.io/Eisenhower_Matrix/`
+- 배포 검증 기록: `docs/deploy/issue-11.md`
+
 ## 문서
 - MVP 범위 및 수용 기준: `docs/mvp-scope.md`
