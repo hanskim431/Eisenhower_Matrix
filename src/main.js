@@ -65,6 +65,8 @@ function handleTaskAction(event) {
   }
 
   const { action, taskId } = button.dataset;
+  console.log(action)
+  console.log(taskId)
   const task = findTaskById(state.tasks, taskId);
 
   if (!task) {

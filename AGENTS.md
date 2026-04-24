@@ -8,7 +8,7 @@ This document defines the default operating rules for collaboration with Codex i
 
 ## 2) Process Principles
 - Never implement everything at once.
-- Always define MVP scope and work breakdown before implementation.
+- Always define the target scope, excluded scope, and work breakdown before implementation.
 - Do not move to the next phase until the user approves.
 - At the start of each phase, clearly state: goal, scope, and definition of done.
 
@@ -28,7 +28,7 @@ This document defines the default operating rules for collaboration with Codex i
   - Definition of done (DoD)
 
 ## 5) Phase Execution Rules
-1. Planning: document MVP, excluded features, and user scenarios.
+1. Planning: document target scope, excluded features, and user scenarios.
 2. Design: define UI structure, data model, and state transitions.
 3. Implementation: work on only one approved issue at a time.
 4. Review: check regressions, edge cases, and readability.
@@ -82,12 +82,12 @@ Closes [이슈 번호]
 - If the user requests documentation only, do not edit code files.
 - Before posting any commit or GitHub issue comment, Codex must show the exact message/text first and get user approval.
 
-## 8) Current Core Features (MVP)
+## 8) Current Core Features
 - Source of truth: `docs/mvp-scope.md`
-- If README/AGENTS feature summaries conflict with `docs/mvp-scope.md`, treat `docs/mvp-scope.md` as canonical and update summaries.
+- Although the filename remains for reference continuity, treat `docs/mvp-scope.md` as the canonical baseline scope document and update summaries when conflicts appear.
 
 ## 9) Structure Evolution Rules
-- Start from the simplest structure that can implement the approved MVP scope.
+- Start from the simplest structure that can implement the approved scope.
 - Do not pre-split files/folders for unimplemented or speculative features.
 - Split structure only when complexity is observed during implementation (readability drop, repeated logic, or frequent merge conflicts).
 - Keep one clear app entry point and evolve internals incrementally.
