@@ -25,6 +25,14 @@ const taskCancelButton = document.querySelector("#task-cancel-button");
 const formModeIndicator = document.querySelector("#form-mode-indicator");
 const taskFormError = document.querySelector("#task-form-error");
 
+export function getTaskListElement() {
+  return taskListElement;
+}
+
+export function getQuadrantListMap() {
+  return quadrantListMap;
+}
+
 export function bindTaskFormSubmit(handler) {
   taskForm.addEventListener("submit", handler);
 }
@@ -120,6 +128,10 @@ export function confirmDelete(task) {
 function createTaskListItem(task) {
   const item = document.createElement("li");
   item.className = task.completed ? "task-card is-completed" : "task-card";
+  item.dataset.taskId = task.id;
+  item.draggable = true;
+
+  const handle = createDragHandle();
 
   const meta = document.createElement("div");
   meta.className = "task-card-meta";
@@ -142,13 +154,17 @@ function createTaskListItem(task) {
     createActionButton(task.completed ? "재개" : "완료", "toggle-complete", task.id),
   );
 
-  item.append(meta, actions);
+  item.append(handle, meta, actions);
   return item;
 }
 
 function createQuadrantListItem(task) {
   const item = document.createElement("li");
   item.className = task.completed ? "quadrant-task is-completed" : "quadrant-task";
+  item.dataset.taskId = task.id;
+  item.draggable = true;
+
+  const handle = createDragHandle();
 
   const title = document.createElement("span");
   title.className = "quadrant-task-title";
@@ -162,7 +178,7 @@ function createQuadrantListItem(task) {
     createActionButton(task.completed ? "재개" : "완료", "toggle-complete", task.id),
   );
 
-  item.append(title, actions);
+  item.append(handle, title, actions);
   return item;
 }
 
@@ -174,4 +190,12 @@ function createActionButton(label, action, taskId) {
   button.dataset.taskId = taskId;
   button.textContent = label;
   return button;
+}
+
+function createDragHandle() {
+  const handle = document.createElement("span");
+  handle.className = "drag-handle";
+  handle.textContent = "::";
+  handle.setAttribute("aria-hidden", "true");
+  return handle;
 }

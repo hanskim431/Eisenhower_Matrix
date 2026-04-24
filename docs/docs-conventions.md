@@ -6,7 +6,7 @@
 
 ## 2. `docs/` 하위 분류 규칙
 - `docs/mvp-scope.md`
-  - 프로젝트 전체 MVP 범위/제외 범위/수용 기준을 관리한다.
+  - 프로젝트 전체 기준 기능 범위/제외 범위/수용 기준을 관리한다.
 - `docs/glossary.md`
   - 프로젝트 합의 용어와 의미를 관리한다.
 - `docs/goal-scope-dod/`
